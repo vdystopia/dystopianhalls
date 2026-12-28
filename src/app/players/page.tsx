@@ -5,7 +5,7 @@ import { listUsers } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Players · Halls of Exile" };
+export const metadata = { title: "Players" };
 
 export default async function PlayersPage() {
   const players = listUsers();

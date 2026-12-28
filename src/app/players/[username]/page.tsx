@@ -27,7 +27,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { username } = await params;
-  return { title: `${username} · Halls of Exile` };
+  return { title: username };
 }
 
 export default async function PlayerPage({ params, searchParams }: Props) {

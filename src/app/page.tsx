@@ -14,7 +14,7 @@ export default async function HomePage() {
     <div className="space-y-14">
       <section className="panel relative overflow-hidden px-8 py-14 text-center">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_240px_at_50%_-20%,rgba(200,170,110,0.18),transparent_70%)]" />
-        <h1 className="display relative text-4xl leading-tight sm:text-5xl">Halls of Exile</h1>
+        <h1 className="display relative text-4xl leading-tight sm:text-5xl">Dystopian Halls</h1>
         {/* The owner's words, verbatim. */}
         <p className="relative mx-auto mt-6 max-w-3xl text-parchment/80 italic">
           Heroes rise and fall. Glory comes and goes. In the end, we all leave this world the same way we came into
@@ -24,7 +24,7 @@ export default async function HomePage() {
           fleeting joy of those who would pay good coin to browse them. And for me, to make my fortune. Your legacy is
           mine to wield now, and I am all that stands between you and oblivion.
         </p>
-        <p className="relative mx-auto mt-5 max-w-3xl text-parchment/80">Welcome... to the Halls of Exile...</p>
+        <p className="relative mx-auto mt-5 max-w-3xl text-parchment/80">Welcome... to the Dystopian Halls...</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/players" className="btn btn-gold">
             Browse the archive

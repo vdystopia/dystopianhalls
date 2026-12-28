@@ -1,4 +1,4 @@
-# Halls of Exile
+# Dystopian Halls
 
 An archive for a Path of Exile and Path of Exile 2 player's entire back catalogue of characters.
 

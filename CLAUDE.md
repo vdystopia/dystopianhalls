@@ -1,4 +1,8 @@
-# Halls of Exile — working notes
+# Dystopian Halls — working notes
+
+Formerly "Halls of Exile"; renamed 2026-12-28. Only the visible name changed: the container, image,
+compose service, volume `halls-data`, database, routes, env vars and ports keep their `halls` names,
+because the live archive depends on them.
 
 An archive of a Path of Exile player's entire back catalogue of characters, organised by
 league. Self-hosted; runs on the owner's Windows home server in Docker. See `README.md`

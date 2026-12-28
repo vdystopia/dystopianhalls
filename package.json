@@ -1,6 +1,7 @@
 {
   "name": "halls-of-exile",
   "version": "1.0.0",
+  "description": "Dystopian Halls: an archive of every Path of Exile character a player has played, league by league.",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
