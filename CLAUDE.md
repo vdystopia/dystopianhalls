@@ -343,7 +343,7 @@ and its payload is stored in `characters.source_payload` for the same reason.
   is wide (the column's 1400px minus gutters is the cap), and at least 420px.
   **The allocated panel** (`PassivePanels`) sets its section labels in bold fuchsia
   (`text-fuchsia-500`, the runegraft colour), names each mastery in aubergine with the chosen
-  effect in parchment, sorted by mastery name so the six Life Masteries sit together, and draws
+  effect in the body text colour, sorted by mastery name so the six Life Masteries sit together, and draws
   every keystone with its icon, two to a row, name above picture. **Keystone icons come from
   the wikis' Cargo tables**: `npm run keystones:art` asks `passive_skills` where `is_keystone=1`
   on poewiki.net and poe2wiki.net for each keystone's icon file, since the file names are the
@@ -504,7 +504,7 @@ and its payload is stored in `characters.source_payload` for the same reason.
   played, Level 100, Pinned & most recent) draws its border and the picture's frame in that
   colour, and `PlayerTile` takes the profile header's whole treatment — border, picture frame,
   username and figures — from `playerAccent`, which the front page and the players list await
-  per player. Labels stay muted gold everywhere.
+  per player. Labels stay `text-muted` everywhere.
   **A third picture, the avatar, is for the compact banner.** The player page's character lists
   (Most played, Level 100, Pinned & most recent) draw `CharacterBanner`, the character header compressed: at 96px the wide painting is mostly
   background, so it draws Path of Exile 1's `File:<Ascendancy> avatar.png` (135x105, a close crop
@@ -561,7 +561,7 @@ and its payload is stored in `characters.source_payload` for the same reason.
   owner asked for one format on 2026-09-26 and there is no second order left to reach for. The name is coloured by its class's starting attributes
   (`src/lib/games/class-colors.ts`, per game): str red, dex green, int blue — one attribute runs
   light to dark, a hybrid runs one colour into the other, Scion runs all three. `.gem-name` in
-  `globals.css` puts a gem's gloss and facet over it. A class the map lacks keeps the gold. Path
+  `globals.css` puts a gem's gloss and facet over it. A class the map lacks keeps the plain heading colour. Path
   of Exile 2's attributes (Huntress dex, Druid int/str) come from memory, not a source.
 - **The player page's metrics are computed in `src/lib/metrics.ts`, per game.** Classes roll up
   into ascendancies (characters, leagues, /played, average and highest level; the rollup still
@@ -947,12 +947,13 @@ and its payload is stored in `characters.source_payload` for the same reason.
   level lives on in the class table, not the header. **The header is coloured by the player's
   picture**: `avatarAccent` in `src/lib/avatars.ts` reads the picture at 48x48 through sharp,
   bins every pixel by hue weighted by saturation and mid-lightness (so a glowing hand beats the
-  black around it), averages the winning bin and lifts it to at least the gold's lightness and
-  saturation so it reads as text; a greyscale picture gives null and the header stays gold. It
+  black around it), averages the winning bin and lifts it to at least the old theme gold's
+  lightness and saturation (a constant in the code, kept through the reskin) so it reads as text;
+  a greyscale picture gives null and the header keeps the theme's own colours. It
   is computed when a picture is saved and stored in `avatars.accent` (a migration adds the
   column; `""` means "read, no colour" so it is not re-read every visit), and `playerAccent`
   fills it lazily for pictures saved before the column existed. It colours the border, the
-  username and the four figures; the labels keep the muted gold. **sharp is therefore a runtime
+  username and the four figures; the labels stay `text-muted`. **sharp is therefore a runtime
   dependency** (`dependencies`, and in `serverExternalPackages` beside better-sqlite3), no
   longer a build-script-only one. The front page's three instruction cards are gone.
 - **A player's Path of Exile account lives on the player row**, in `users.poe_account`. It is
@@ -1025,6 +1026,29 @@ and its payload is stored in `characters.source_payload` for the same reason.
   breaks the standalone Docker output.
 - **Fonts are vendored** in `src/app/fonts` and loaded with `next/font/local`. Do not
   reintroduce `next/font/google` — it makes the Docker build depend on reaching Google.
+- **The look is the shared Dystopian brand** (`~/dystopian-palette/brand/BRAND.md`, since
+  2026-12-28), colorway `ultraviolet`. `src/app/palette.css` is a copy of that colorway's block
+  from the palette's `dist/palette.css`, applied by `data-colorway` on `<html>`; change colours
+  there and copy again, never by hex here. `globals.css` exposes the roles to Tailwind with
+  `@theme inline reference` (`bg-surface`, `bg-surface-2`, `text-primary`, `text-accent`,
+  `border-danger`…), plus `ground` (bg), `fg` (text), `muted` (text-muted), `line` (border),
+  `line-strong` and `surface-3` (mixes of roles). The old names went: gold is `accent`, parchment
+  and gold-bright are `fg`, abyss is `ground`, `btn-gold` is `btn-primary` (one per view),
+  `link-gold` is `link`. Flat fills, panels 10px, controls 6px, buttons 40px (`btn-compact` 32px),
+  focus a 2px `primary` ring, no text under 13px (`text-xs` is 13px), labels and headings in
+  sentence case. Text is at least 4.5:1 on every surface; faded `text-muted/70` and
+  `text-accent/70` fall under it on purple, so don't reintroduce them. **Chakra Petch**
+  (latin and latin-ext, 400–700, `fonts/OFL-chakra-petch.txt`) is the interface face, as
+  `--dys-font`, `font-sans` and `font-display`. **Cinzel survives only as `font-game`**, for text
+  that imitates the game: an item's name in its tooltip and the challenge rows. The header is the
+  brand lockup (`.dys-brand`: `public/brand/halls.svg` at 28px, "Dystopian Halls", "Dystopian"
+  hidden under 600px, 16px from the left), and `src/app/favicon.ico`, `icon.svg` and
+  `apple-icon.png` are the halls icon, all built by the palette's `rasterize.mjs` rules. Page
+  titles are "Page - Dystopian Halls" through the root layout's title template. **Colours that
+  carry game meaning are data and stay**: rarity, life/mana/ES, resistances, sockets, the item
+  tooltip, gems, class colours, runegraft/tattoo, the challenge tab and its radiant gold, the
+  passive tree's own dark ground. Aubergine (`#c191cd`) and forest (`#7dbb8a`) were lightened
+  from the gold theme's to hold contrast on purple.
 - **No auth exists, by design.** Anything reachable can be edited by anyone. Do not add
   features that assume a trusted caller without saying so.
 - **Do not bind-mount the SQLite file to a Windows path.** WSL2 file-share locking is
