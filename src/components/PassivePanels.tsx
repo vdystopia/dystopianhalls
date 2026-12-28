@@ -24,7 +24,7 @@ function NameList({ title, names }: { title: string; names: string[] }) {
   return (
     <div>
       <Label>{title}</Label>
-      <p className="text-sm leading-relaxed text-parchment/85">
+      <p className="text-sm leading-relaxed text-fg/85">
         {tally(names)
           .map((entry) => (entry.count > 1 ? `${entry.name} ×${entry.count}` : entry.name))
           .join(" · ")}
@@ -79,7 +79,7 @@ function Keystones({ game, names }: { game: GameId; names: string[] }) {
           const icon = keystoneIcon(game, entry.name);
           return (
             <li key={entry.name} className="flex flex-col items-center gap-1.5 text-center">
-              <span className="text-sm leading-tight text-parchment/85">
+              <span className="text-sm leading-tight text-fg/85">
                 {entry.name}
                 {entry.count > 1 ? <span className="ml-1 text-muted">×{entry.count}</span> : null}
               </span>
@@ -139,7 +139,7 @@ export function PassivePanel({ game, passives }: { game: GameId; passives: Passi
                 <li key={`${line.name}\u0000${line.effect}`} className="leading-snug">
                   <span className="text-aubergine">{line.name}</span>
                   <span className="mx-1.5 text-muted">·</span>
-                  <span className="text-parchment/85">{line.effect}</span>
+                  <span className="text-fg/85">{line.effect}</span>
                   {line.count > 1 ? <span className="ml-1.5 text-muted">×{line.count}</span> : null}
                 </li>
               ))}

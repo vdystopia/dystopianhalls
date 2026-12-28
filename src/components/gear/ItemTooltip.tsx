@@ -109,11 +109,11 @@ export function ItemTooltip({ item, sections }: { item: ParsedItem; sections: To
         className="px-3 py-2 text-center"
         style={{ background: `linear-gradient(180deg, ${colour}26, ${colour}0d)` }}
       >
-        <p className="font-display text-[0.95rem] leading-tight" style={{ color: colour }}>
+        <p className="font-game text-[0.95rem] leading-tight" style={{ color: colour }}>
           {item.name}
         </p>
         {item.base && item.base !== item.name ? (
-          <p className="font-display text-[0.9rem] leading-tight" style={{ color: colour }}>
+          <p className="font-game text-[0.9rem] leading-tight" style={{ color: colour }}>
             {item.base}
           </p>
         ) : null}

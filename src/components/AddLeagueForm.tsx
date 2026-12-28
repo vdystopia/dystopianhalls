@@ -79,7 +79,7 @@ export function AddLeagueForm({ returnTo, league }: { returnTo: string; league?:
           </div>
           <div>
             <label className="label" htmlFor="challengeTotal">
-              Challenge total <span className="text-muted/60">(blank if unknown)</span>
+              Challenge total <span className="text-muted">(blank if unknown)</span>
             </label>
             <input
               id="challengeTotal"
@@ -106,7 +106,7 @@ export function AddLeagueForm({ returnTo, league }: { returnTo: string; league?:
             <input
               type="checkbox"
               name="endDateEstimated"
-              className="accent-[#c8aa6e]"
+              className="accent-primary"
               defaultChecked={league?.endDateEstimated}
             />
             End date is an estimate (the game&apos;s newest league only)

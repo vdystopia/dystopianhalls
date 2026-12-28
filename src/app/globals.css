@@ -1,19 +1,42 @@
 @import "tailwindcss";
+@import "./palette.css";
+
+/*
+ * The interface takes its colours from the Dystopian palette's `ultraviolet` roles
+ * (palette.css, on <html data-colorway>). The palette's own role names are
+ * utilities as they stand (`bg-surface-2`, `text-primary`, `border-accent`);
+ * `reference` keeps Tailwind from redefining the variables it points at.
+ */
+@theme inline reference {
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-success: var(--color-success);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+}
+
+/* Roles whose palette names would read badly as utilities (`text-text`, `border-border`). */
+@theme inline {
+  --color-ground: var(--color-bg);
+  --color-fg: var(--color-text);
+  --color-muted: var(--color-text-muted);
+  --color-line: var(--color-border);
+  --color-line-strong: color-mix(in oklab, var(--color-border), var(--color-text-muted) 35%);
+  --color-surface-3: color-mix(in oklab, var(--color-surface-2), var(--color-border) 45%);
+}
 
 @theme {
-  --color-abyss: #0a0908;
-  --color-surface: #131110;
-  --color-surface-2: #1a1714;
-  --color-surface-3: #221d18;
-  --color-line: #2e2823;
-  --color-line-strong: #4a3f31;
-  --color-gold: #c8aa6e;
-  /* Contrast-checked against the panel background: aubergine 5.6:1, forest 6.9:1. */
-  --color-aubergine: #a97bb5;
-  --color-forest: #6faa7c;
-  --color-gold-bright: #e8d9a8;
-  --color-parchment: #cfc6b4;
-  --color-muted: #8b8272;
+  /* Data colours: league names and masteries (aubergine), dates and the Trade
+     modifier (forest), lightened from the gold theme's #a97bb5 and #6faa7c to hold
+     contrast on purple. Against surface-2, the lightest panel: 5.7:1 and 6.5:1. */
+  --color-aubergine: #c191cd;
+  --color-forest: #7dbb8a;
 
   --color-rarity-normal: #c8c8c8;
   --color-rarity-magic: #8888ff;
@@ -45,27 +68,55 @@
   --color-socket-a: #9a5fd0;
   --color-socket-d: #b08040;
 
-  --font-display: var(--font-cinzel), var(--font-cinzel-ext), Georgia, serif;
+  /* Chakra Petch for the whole interface (BRAND.md). `display` is the same face,
+     kept as a name for headings and figures. `game` is for text that imitates
+     Path of Exile itself: an item's name in its tooltip, the challenge rows. */
+  --font-sans: var(--dys-font);
+  --font-display: var(--dys-font);
+  --font-game: var(--font-cinzel), var(--font-cinzel-ext), Georgia, serif;
+
+  /* Nothing in the interface is set below 13px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
 }
 
-html {
-  color-scheme: dark;
+/* The font variables are set by next/font's classes on <html>, so this resolves there. */
+:root {
+  --dys-font: var(--font-chakra), var(--font-chakra-ext), "Segoe UI", system-ui, sans-serif;
 }
 
 body {
-  background-color: var(--color-abyss);
-  background-image:
-    radial-gradient(900px 500px at 15% -5%, rgba(200, 170, 110, 0.09), transparent 60%),
-    radial-gradient(700px 400px at 90% 0%, rgba(90, 120, 190, 0.07), transparent 55%),
-    linear-gradient(180deg, #0d0b09 0%, #0a0908 45%, #080706 100%);
-  background-attachment: fixed;
-  color: var(--color-parchment);
-  font-family: var(--font-geist), var(--font-geist-ext), system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--dys-font);
+  line-height: 1.45;
 }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The brand lockup: icon, then the full name; "Dystopian" drops below 600px. */
+.dys-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 44px;
+  color: var(--color-text);
+  text-decoration: none;
+  font: 700 18px/1 var(--dys-font);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.dys-brand img { width: 28px; height: 28px; display: block; }
+.dys-brand i { font-style: normal; }
+@media (max-width: 600px) { .dys-brand i { display: none; } }
 
 @layer components {
   .panel {
-    @apply rounded border border-line bg-surface/85 shadow-[0_1px_0_rgba(255,255,255,0.03)_inset,0_10px_30px_-20px_rgba(0,0,0,0.9)];
+    @apply rounded-[10px] border border-line bg-surface;
   }
 
   .panel-header {
@@ -73,15 +124,15 @@ body {
   }
 
   .panel-title {
-    @apply font-display text-[0.72rem] tracking-[0.22em] text-gold uppercase;
+    @apply text-base font-bold text-fg;
   }
 
   .eyebrow {
-    @apply font-display text-[0.68rem] tracking-[0.28em] text-muted uppercase;
+    @apply text-[13px] font-medium text-muted;
   }
 
   .display {
-    @apply font-display tracking-wide text-gold-bright;
+    @apply font-display font-bold text-fg;
   }
 
   .stat-row {
@@ -93,39 +144,45 @@ body {
   }
 
   .stat-value {
-    @apply font-medium tabular-nums text-parchment;
+    @apply font-medium tabular-nums text-fg;
   }
 
+  /* Buttons: 40px, or 32px compact; the line turns accent on hover. */
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border border-line-strong bg-surface-2
-           px-4 py-2 text-sm text-parchment transition-colors hover:border-gold hover:text-gold-bright
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-line
+           bg-surface-2 px-4 py-1.5 text-sm font-semibold text-fg transition-colors hover:border-accent
            disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  .btn-gold {
-    @apply border-gold/70 bg-gradient-to-b from-[#3a2f1d] to-[#241d13] text-gold-bright hover:border-gold hover:from-[#4a3c25];
+  .btn-compact {
+    @apply min-h-8 px-3 py-1;
+  }
+
+  /* The one main action of a view. */
+  .btn-primary {
+    @apply border-primary bg-primary text-on-primary hover:border-accent;
   }
 
   .btn-ghost {
-    @apply border-transparent bg-transparent text-muted hover:text-gold;
+    @apply border-transparent bg-transparent text-muted hover:text-fg;
   }
 
   .input {
-    @apply w-full rounded border border-line bg-abyss/70 px-3 py-2 text-sm text-parchment outline-none
-           placeholder:text-muted/60 focus:border-gold/70;
+    @apply min-h-10 w-full rounded-[6px] border border-line bg-ground px-3 py-2 text-sm text-fg
+           placeholder:text-muted/80;
   }
 
   .label {
-    @apply mb-1.5 block text-[0.7rem] tracking-[0.16em] text-muted uppercase;
+    @apply mb-1.5 block text-[13px] font-semibold text-muted;
   }
 
   .tag {
-    @apply inline-flex items-center gap-1.5 rounded border border-line bg-surface-2 px-2 py-0.5
-           text-[0.7rem] tracking-wider text-muted uppercase;
+    @apply inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface-2 px-2 py-0.5
+           text-[13px] leading-snug text-muted;
   }
 
-  .link-gold {
-    @apply text-gold transition-colors hover:text-gold-bright;
+  .link {
+    @apply text-accent transition-colors hover:text-fg;
   }
 }
 
@@ -143,9 +200,9 @@ body {
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #0a0908; }
-::-webkit-scrollbar-thumb { background: #2e2823; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: #4a3f31; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
 
 /*
  * Challenge meters. A league with no challenges gets a bar of dark stone where
@@ -271,12 +328,12 @@ body {
 }
 .group[open] > .challenge-row-bar .challenge-row-icon::before { transform: translate(-50%, -60%) rotate(180deg); }
 .challenge-row-name {
-  @apply font-display min-w-0 flex-1 truncate text-base tracking-wide;
+  @apply font-game min-w-0 flex-1 truncate text-base tracking-wide;
   color: #f1e6cf;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 .challenge-row-count {
-  @apply font-display shrink-0 text-base tabular-nums;
+  @apply font-game shrink-0 text-base tabular-nums;
   color: #f1e6cf;
 }
 .challenge-row-count-short { color: #e05c3e; }

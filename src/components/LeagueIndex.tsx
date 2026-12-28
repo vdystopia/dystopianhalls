@@ -88,10 +88,10 @@ function FilterMenu({
         onClick={() => setOpen((was) => !was)}
         aria-expanded={open}
         aria-label={`Filter by ${label}`}
-        className={`w-full rounded-sm border px-2 py-0.5 text-left font-mono text-[11px] lowercase transition-colors ${
+        className={`w-full rounded-sm border px-2 py-0.5 text-left font-mono text-[13px] lowercase transition-colors ${
           selected.size
-            ? "border-gold/60 text-gold"
-            : "border-line text-muted hover:border-line/80 hover:text-parchment/70"
+            ? "border-accent/60 text-accent"
+            : "border-line text-muted hover:border-line/80 hover:text-fg/70"
         }`}
       >
         {selected.size ? `${selected.size} of ${options.length}` : "all"}
@@ -102,7 +102,7 @@ function FilterMenu({
             <button
               type="button"
               onClick={() => onChange(new Set())}
-              className="mb-1 block w-full rounded-sm px-2 py-1 text-left text-[11px] text-muted hover:bg-white/[0.05] hover:text-parchment"
+              className="mb-1 block w-full rounded-sm px-2 py-1 text-left text-[13px] text-muted hover:bg-white/[0.05] hover:text-fg"
             >
               clear
             </button>
@@ -110,13 +110,13 @@ function FilterMenu({
           {options.map((option) => (
             <label
               key={option.value}
-              className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-xs whitespace-nowrap text-parchment/85 hover:bg-white/[0.05]"
+              className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-xs whitespace-nowrap text-fg/85 hover:bg-white/[0.05]"
             >
               <input
                 type="checkbox"
                 checked={selected.has(option.value)}
                 onChange={() => toggle(option.value)}
-                className="accent-[#c8aa6e]"
+                className="accent-primary"
               />
               {option.label}
             </label>
@@ -150,8 +150,8 @@ function SortButton({
       type="button"
       onClick={() => onSort(column)}
       aria-label={`Sort by ${label}${state}`}
-      className={`flex items-center gap-1 text-[13px] tracking-[0.18em] uppercase whitespace-nowrap transition-colors ${
-        active ? "text-gold" : "text-muted hover:text-parchment/80"
+      className={`flex items-center gap-1 text-[13px] whitespace-nowrap transition-colors ${
+        active ? "text-accent" : "text-muted hover:text-fg/80"
       } ${className}`}
     >
       {label}
@@ -311,7 +311,7 @@ export function LeagueIndex({
               />
               {/* The same size and face as the patch beside it; it used to be a
                   display-face figure twice the size of anything else in the row. */}
-              <span className="w-16 shrink-0 font-mono text-sm text-gold/70 tabular-nums">
+              <span className="w-16 shrink-0 font-mono text-sm text-accent tabular-nums">
                 {gameNumber(league.game)}
               </span>
               {/* The patch has a column of its own now, so the name beside it
@@ -323,7 +323,7 @@ export function LeagueIndex({
               <span className="min-w-[14rem] flex-1">
                 <span className="flex items-baseline gap-2 font-display text-base text-aubergine">
                   {leagueLabel(league)}
-                  {running ? <span className="tag border-gold/50 text-gold">live</span> : null}
+                  {running ? <span className="tag border-accent/50 text-accent">live</span> : null}
                 </span>
                 <span className="block text-xs text-forest">
                   {leagueWindow(league.startDate, league.endDate, Boolean(league.endDateEstimated))}
@@ -365,7 +365,7 @@ export function LeagueIndex({
               setNames(new Set());
               setKinds(new Set());
             }}
-            className="link-gold"
+            className="link"
           >
             Clear filters
           </button>

@@ -18,7 +18,7 @@ export function ChallengeMeter({
   label?: boolean;
 }) {
   if (completed === null && total !== null) {
-    return <span className="text-xs text-muted/70">challenges not recorded</span>;
+    return <span className="text-xs text-muted">challenges not recorded</span>;
   }
   // A Path of Exile 2 league before 0.5 had no challenges at all, and 0.5's
   // count is not recorded anywhere found. It still takes the meter's shape —
@@ -42,7 +42,7 @@ export function ChallengeMeter({
         <span className={`items-center gap-1.5 ${label ? "inline-flex" : "flex"}`}>
           <span
             className={`font-display text-sm tabular-nums ${
-              none && !countOnly ? "text-muted" : complete ? "challenge-radiant-text" : "text-parchment"
+              none && !countOnly ? "text-muted" : complete ? "challenge-radiant-text" : "text-fg"
             }`}
           >
             {countOnly ? `${completed} done` : none ? "No Challenges" : `${completed}/${total}`}
@@ -66,7 +66,7 @@ export function ChallengeMeter({
       ) : (
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#6b5a34] to-gold"
+            className="h-full rounded-full bg-primary"
             style={{ width: `${ratio * 100}%` }}
           />
         </div>

@@ -10,7 +10,7 @@ export function FormError({ message }: { message?: string }) {
 export function FormSuccess({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="rounded border border-gold/40 bg-gold/10 px-3 py-2 text-sm text-gold-bright" role="status">
+    <p className="rounded border border-accent/40 bg-accent/10 px-3 py-2 text-sm text-fg" role="status">
       {message}
     </p>
   );

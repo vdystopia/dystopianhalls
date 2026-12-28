@@ -30,7 +30,7 @@ export function CreatePlayerForm() {
       </div>
       <div>
         <label className="label" htmlFor="tagline">
-          Tagline <span className="text-muted/60">(optional)</span>
+          Tagline <span className="text-muted">(optional)</span>
         </label>
         <input
           id="tagline"
@@ -41,7 +41,7 @@ export function CreatePlayerForm() {
       </div>
       <div>
         <label className="label" htmlFor="avatar">
-          Picture <span className="text-muted/60">(optional)</span>
+          Picture <span className="text-muted">(optional)</span>
         </label>
         <AvatarInput />
       </div>

@@ -26,7 +26,7 @@ export function Section({
         <h2 className="display text-xl">{title}</h2>
         <span className="flex items-center gap-4 text-xs">
           {aside}
-          <span className="tag group-hover/section:border-gold/60 group-hover/section:text-gold">
+          <span className="tag group-hover/section:border-accent/60 group-hover/section:text-accent">
             <span className="group-open/section:hidden">Expand ▾</span>
             <span className="hidden group-open/section:inline">Collapse ▴</span>
           </span>

@@ -91,7 +91,7 @@ export function ImportExportForm({
           name="export"
           type="file"
           accept="application/json,.json"
-          className="input file:mr-3 file:rounded-sm file:border-0 file:bg-surface-3 file:px-3 file:py-1 file:text-xs file:text-parchment"
+          className="input file:mr-3 file:rounded-sm file:border-0 file:bg-surface-3 file:px-3 file:py-1 file:text-xs file:text-fg"
         />
         {/* React clears the form once an action returns, so the file itself is
             gone by the second button. The plan names the copy kept on the
@@ -117,7 +117,7 @@ export function ImportExportForm({
         </div>
         <FormError message={state.error} />
         {result.ok && state === result ? (
-          <p className="text-sm text-gold">
+          <p className="text-sm text-accent">
             {result.imported} character{result.imported === 1 ? "" : "s"} imported
             {result.created ? `, ${result.created} newly created` : ""}.
           </p>
@@ -162,9 +162,9 @@ export function ImportExportForm({
                   disabled={row.action === "ambiguous"}
                   aria-label={`Import ${row.name}`}
                   data-archived={row.finalised ? row.name : undefined}
-                  className="accent-gold"
+                  className="accent-primary"
                 />
-                <span className="min-w-40 flex-1 font-semibold text-parchment">{row.name}</span>
+                <span className="min-w-40 flex-1 font-semibold text-fg">{row.name}</span>
                 <span className="min-w-44 text-xs text-muted">
                   {`Level ${row.level ?? "?"} ${row.ascendancy ?? row.className ?? ""}`.trim()}
                 </span>
@@ -172,12 +172,12 @@ export function ImportExportForm({
                 {row.action === "update" && row.target ? (
                   row.finalised ? (
                     <span className="min-w-56 text-xs text-muted">
-                      already archived in <span className="text-parchment/80">{row.target.leagueTitle}</span>
+                      already archived in <span className="text-fg/80">{row.target.leagueTitle}</span>
                       <span className="text-life/80"> — tick to overwrite it; you will be asked to confirm</span>
                     </span>
                   ) : (
                     <span className="min-w-56 text-xs text-muted">
-                      fills in <span className="text-parchment/80">{row.target.leagueTitle}</span>
+                      fills in <span className="text-fg/80">{row.target.leagueTitle}</span>
                     </span>
                   )
                 ) : null}
@@ -224,7 +224,7 @@ export function ImportExportForm({
                       defaultValue={row.skill}
                       aria-label={`Main skill for ${row.name}`}
                       placeholder="Main skill"
-                      className={`input w-full px-2 py-1 text-xs ${row.skillGuessed ? "text-parchment/70 italic" : ""}`}
+                      className={`input w-full px-2 py-1 text-xs ${row.skillGuessed ? "text-fg/70 italic" : ""}`}
                     />
                     {row.skillGuessed ? (
                       <span className="shrink-0 text-xs text-muted" title="The exporter's guess — check it">

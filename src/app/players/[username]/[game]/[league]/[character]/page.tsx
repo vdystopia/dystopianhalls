@@ -94,11 +94,11 @@ export default async function CharacterPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        <Link href={`/players/${user.username}`} className="link-gold tracking-[0.18em] uppercase">
+        <Link href={`/players/${user.username}`} className="link">
           {user.username}
         </Link>
         <span className="text-muted">/</span>
-        <Link href={`/players/${user.username}/${league.game}/${league.slug}`} className="link-gold tracking-[0.18em] uppercase">
+        <Link href={`/players/${user.username}/${league.game}/${league.slug}`} className="link">
           {leagueTitle(league)}
         </Link>
       </div>
@@ -130,12 +130,12 @@ export default async function CharacterPage({ params }: Props) {
                 >
                   {character.name}
                 </h1>
-                {character.isFavorite ? <span className="text-lg text-gold">★</span> : null}
+                {character.isFavorite ? <span className="text-lg text-accent">★</span> : null}
               </div>
               {/* The ascendancy alone — it already names the class. A character
                   without one is called by its class, and the absence is not
                   remarked on. */}
-              <p className="mt-1 text-parchment/80">
+              <p className="mt-1 text-fg/80">
                 {`Level ${character.level ?? "Unknown"} · `}
                 {classLine(character.className, character.ascendancy)}
               </p>
@@ -180,7 +180,7 @@ export default async function CharacterPage({ params }: Props) {
               {played ? <span className="tag">/played {played}</span> : null}
               <div className="flex flex-wrap justify-end gap-2">
                 {character.pobUrl ? (
-                  <a href={character.pobUrl} target="_blank" rel="noreferrer" className="btn px-3 py-1.5 text-xs">
+                  <a href={character.pobUrl} target="_blank" rel="noreferrer" className="btn btn-compact text-xs">
                     Source ↗
                   </a>
                 ) : null}
@@ -196,7 +196,7 @@ export default async function CharacterPage({ params }: Props) {
         <div className="panel p-8 text-center text-sm text-muted">
           This character was written down by hand. Paste a Path of Building code under “Manage this character”,
           or{" "}
-          <Link href={`/players/${user.username}/import`} className="link-gold">
+          <Link href={`/players/${user.username}/import`} className="link">
             import the whole account
           </Link>{" "}
           from the game to fill in its gear, gems and tree.
@@ -255,7 +255,7 @@ export default async function CharacterPage({ params }: Props) {
               <div className="panel-header">
                 <h2 className="panel-title">Build</h2>
               </div>
-              <p className="p-4 text-sm leading-relaxed whitespace-pre-wrap text-parchment/85">{character.mainSkill}</p>
+              <p className="p-4 text-sm leading-relaxed whitespace-pre-wrap text-fg/85">{character.mainSkill}</p>
             </section>
           ) : null}
 
@@ -264,7 +264,7 @@ export default async function CharacterPage({ params }: Props) {
               <div className="panel-header">
                 <h2 className="panel-title">Memories</h2>
               </div>
-              <p className="p-4 text-sm leading-relaxed whitespace-pre-wrap text-parchment/85 italic">
+              <p className="p-4 text-sm leading-relaxed whitespace-pre-wrap text-fg/85 italic">
                 {character.notes}
               </p>
             </section>
@@ -322,7 +322,7 @@ export default async function CharacterPage({ params }: Props) {
                 </span>
               ) : null}
               {tree?.url ? (
-                <a href={tree.url} target="_blank" rel="noreferrer" className="link-gold tracking-[0.16em] uppercase">
+                <a href={tree.url} target="_blank" rel="noreferrer" className="link">
                   Open the tree ↗
                 </a>
               ) : null}
@@ -363,7 +363,7 @@ export default async function CharacterPage({ params }: Props) {
             <span className="panel-title">Build notes from Path of Building</span>
             <span className="text-xs text-muted group-open:hidden">open</span>
           </summary>
-          <pre className="max-h-[28rem] overflow-auto p-4 font-mono text-xs whitespace-pre-wrap text-parchment/75">
+          <pre className="max-h-[28rem] overflow-auto p-4 font-mono text-xs whitespace-pre-wrap text-fg/75">
             {build.notes}
           </pre>
         </details>

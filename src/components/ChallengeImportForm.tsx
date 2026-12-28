@@ -27,7 +27,7 @@ export function ChallengeImportForm({ username }: { username: string }) {
         name="challenges"
         type="file"
         accept=".json,application/json"
-        className="input file:mr-3 file:rounded-sm file:border-0 file:bg-surface-3 file:px-3 file:py-1 file:text-xs file:text-parchment"
+        className="input file:mr-3 file:rounded-sm file:border-0 file:bg-surface-3 file:px-3 file:py-1 file:text-xs file:text-fg"
       />
       <p className="text-xs text-muted">
         The file read off the Challenges tab of the account page on pathofexile.com. Every league with a challenge
@@ -37,7 +37,7 @@ export function ChallengeImportForm({ username }: { username: string }) {
         any notes written here.
       </p>
       <div className="flex flex-wrap items-center gap-3 pt-1">
-        <SubmitButton pendingLabel="Applying…" className="btn btn-gold">
+        <SubmitButton pendingLabel="Applying…" className="btn btn-primary">
           Apply the challenges
         </SubmitButton>
         {result ? (
@@ -53,7 +53,7 @@ export function ChallengeImportForm({ username }: { username: string }) {
         <ul className="grid gap-x-6 gap-y-0.5 text-xs text-muted sm:grid-cols-2">
           {result.imported.map((entry) => (
             <li key={entry.league}>
-              <span className="text-parchment/80">{entry.league}</span>: {entry.completed}/{entry.total}
+              <span className="text-fg/80">{entry.league}</span>: {entry.completed}/{entry.total}
             </li>
           ))}
         </ul>

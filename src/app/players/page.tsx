@@ -17,11 +17,11 @@ export default async function PlayersPage() {
         <div>
           <p className="eyebrow">Public archive</p>
           <h1 className="display mt-2 text-3xl">Players</h1>
-          <p className="mt-2 max-w-2xl text-sm text-parchment/75">
+          <p className="mt-2 max-w-2xl text-sm text-fg/75">
             Pick a player to walk their leagues. Anyone can be opened — nothing here is private.
           </p>
         </div>
-        <Link href="/players/new" className="btn btn-gold">
+        <Link href="/players/new" className="btn btn-primary">
           Create profile
         </Link>
       </header>
@@ -30,7 +30,7 @@ export default async function PlayersPage() {
         <div className="panel p-10 text-center">
           <p className="display text-lg">The halls are empty.</p>
           <p className="mt-2 text-sm text-muted">Be the first exile on the wall.</p>
-          <Link href="/players/new" className="btn btn-gold mt-6">
+          <Link href="/players/new" className="btn btn-primary mt-6">
             Create the first profile
           </Link>
         </div>

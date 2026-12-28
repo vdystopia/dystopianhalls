@@ -34,14 +34,14 @@ export function PlayerTile({ player, accent }: { player: UserSummary; accent: st
     : undefined;
 
   return (
-    <div className="panel group relative border-gold/45 p-4 transition-colors hover:border-gold sm:p-5" style={accent ? { borderColor: accent } : undefined}>
+    <div className="panel group relative border-accent/45 p-4 transition-colors hover:border-accent sm:p-5" style={accent ? { borderColor: accent } : undefined}>
       <div className="flex gap-4 sm:gap-5">
         <PlayerPicture username={player.username} src={picture} className="size-24 sm:size-36" accent={accent} />
         <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-6 gap-y-4">
           <h2 className="display min-w-0 pt-1 text-2xl break-words sm:text-3xl">
             <Link
               href={`/players/${player.username}`}
-              className="after:absolute after:inset-0 after:content-[''] group-hover:text-gold"
+              className="after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
               style={figure}
             >
               {player.username}

@@ -44,17 +44,17 @@ export default async function LeaguePage({ params }: Props) {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-        <Link href={`/players/${user.username}`} className="link-gold tracking-[0.18em] uppercase">
+        <Link href={`/players/${user.username}`} className="link">
           ← {user.username}&apos;s leagues
         </Link>
         <div className="flex items-center gap-4">
           {previous ? (
-            <Link href={`/players/${user.username}/${previous.game}/${previous.slug}`} className="link-gold">
+            <Link href={`/players/${user.username}/${previous.game}/${previous.slug}`} className="link">
               ← {leagueTitle(previous)}
             </Link>
           ) : null}
           {next ? (
-            <Link href={`/players/${user.username}/${next.game}/${next.slug}`} className="link-gold">
+            <Link href={`/players/${user.username}/${next.game}/${next.slug}`} className="link">
               {leagueTitle(next)} →
             </Link>
           ) : null}
@@ -65,16 +65,16 @@ export default async function LeaguePage({ params }: Props) {
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p className="eyebrow">{league.kind === "event" ? "Event" : `Patch ${league.patch ?? "###"}`}</p>
-            <h1 className="font-display mt-2 flex flex-wrap items-baseline gap-3 text-3xl tracking-wide text-aubergine">
+            <h1 className="font-display mt-2 flex flex-wrap items-baseline gap-3 text-3xl text-aubergine">
               {leagueTitle(league)}
-              {running ? <span className="tag border-gold/50 text-gold">live now</span> : null}
+              {running ? <span className="tag border-accent/50 text-accent">live now</span> : null}
             </h1>
             <p className="mt-2 text-sm text-forest">
               {leagueWindow(league.startDate, league.endDate, Boolean(league.endDateEstimated))}
               {duration ? ` · ${duration}` : ""}
             </p>
             {league.endDateEstimated ? (
-              <p className="mt-1 text-xs text-muted/70">
+              <p className="mt-1 text-xs text-muted">
                 End date has not been announced — showing four months from launch as a placeholder.
               </p>
             ) : null}
@@ -96,14 +96,14 @@ export default async function LeaguePage({ params }: Props) {
           </div>
         </div>
         {progress?.notes ? (
-          <p className="mt-6 border-t border-line pt-4 text-sm text-parchment/80 italic">“{progress.notes}”</p>
+          <p className="mt-6 border-t border-line pt-4 text-sm text-fg/80 italic">“{progress.notes}”</p>
         ) : null}
       </header>
 
       <section>
         <div className="mb-4 flex items-baseline justify-between gap-3">
           <h2 className="display text-xl">Characters</h2>
-          <Link href={`/players/${user.username}/${league.game}/${league.slug}/new`} className="btn btn-gold px-3 py-1.5 text-xs">
+          <Link href={`/players/${user.username}/${league.game}/${league.slug}/new`} className="btn btn-primary btn-compact text-xs">
             Add character
           </Link>
         </div>
@@ -114,7 +114,7 @@ export default async function LeaguePage({ params }: Props) {
             <p className="mt-2 text-sm text-muted">
               Paste a Path of Building export and the whole character sheet comes with it.
             </p>
-            <Link href={`/players/${user.username}/${league.game}/${league.slug}/new`} className="btn btn-gold mt-6">
+            <Link href={`/players/${user.username}/${league.game}/${league.slug}/new`} className="btn btn-primary mt-6">
               Add the first character
             </Link>
           </div>

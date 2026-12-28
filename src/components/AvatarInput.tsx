@@ -78,7 +78,7 @@ export function AvatarInput({
           name={name}
           type="file"
           accept="image/png,image/jpeg,image/webp,image/gif"
-          className="block w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded file:border file:border-line-strong file:bg-surface-2 file:px-3 file:py-1.5 file:text-sm file:text-parchment hover:file:border-gold"
+          className="block w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded file:border file:border-line-strong file:bg-surface-2 file:px-3 file:py-1.5 file:text-sm file:text-fg hover:file:border-accent"
           onChange={(event) => {
             const file = event.target.files?.[0];
             if (file) void shrink(file);

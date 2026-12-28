@@ -317,9 +317,9 @@ export function PassiveTree({
           className="pointer-events-none fixed z-50 max-w-xs -translate-x-1/2 -translate-y-full rounded-sm border border-line bg-black/90 px-3 py-2 shadow-lg shadow-black/60"
           style={{ left: hover.x, top: hover.y - 8 }}
         >
-          <p className="font-display text-sm text-gold">{hover.name}</p>
+          <p className="font-display text-sm text-accent">{hover.name}</p>
           {hover.stats.map((stat) => (
-            <p key={stat} className="mt-0.5 text-xs text-parchment/85">
+            <p key={stat} className="mt-0.5 text-xs text-fg/85">
               {stat}
             </p>
           ))}
@@ -327,7 +327,7 @@ export function PassiveTree({
       ) : null}
 
       {/* What the tree holds, top right; the legend stays bottom right. */}
-      <span className="pointer-events-none absolute top-2 right-2 text-right text-[11px] text-muted">
+      <span className="pointer-events-none absolute top-2 right-2 text-right text-[13px] text-muted">
         {[`${allocatedCount} passives`, ...details, treeVersion ? `tree ${treeVersion}` : null]
           .filter(Boolean)
           .join(" · ")}
@@ -336,7 +336,7 @@ export function PassiveTree({
       <div className="pointer-events-none absolute right-2 bottom-2 flex flex-col items-end gap-0.5 text-right">
         {/* What the two extra colours mean, shown only when the tree uses them. */}
         {weaponSets && (weaponSets[1].length || weaponSets[2].length) ? (
-          <span className="flex gap-3 text-[11px] text-muted">
+          <span className="flex gap-3 text-[13px] text-muted">
             {([1, 2] as const).filter((set) => weaponSets?.[set]?.length).map((set) => (
               <span key={set} className="flex items-center gap-1">
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: WEAPON_SET_COLOR[set] }} />
@@ -346,7 +346,7 @@ export function PassiveTree({
           </span>
         ) : null}
         {overrideKinds.length ? (
-          <span className="flex gap-3 text-[11px] text-muted">
+          <span className="flex gap-3 text-[13px] text-muted">
             {overrideKinds.map((kind) =>
               kind === "tattoo" ? (
                 // A tattoo takes the colour of the attribute it replaced, so the legend shows all three.
@@ -370,7 +370,7 @@ export function PassiveTree({
             tree version that lacks one of its notables. Said rather than hidden,
             so a count that does not add up is never a mystery. */}
         {missing ? (
-          <span className="text-[11px] text-muted/70" title="Passives the build records that this tree has no place for">
+          <span className="text-[13px] text-muted" title="Passives the build records that this tree has no place for">
             {missing} not on this tree
           </span>
         ) : null}

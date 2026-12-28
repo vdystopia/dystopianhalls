@@ -141,7 +141,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
               <h1 className="display mt-2 text-3xl break-words sm:text-4xl" style={accentStyle}>
                 {user.username}
               </h1>
-              {user.tagline ? <p className="mt-2 max-w-xl text-sm text-parchment/75 italic">“{user.tagline}”</p> : null}
+              {user.tagline ? <p className="mt-2 max-w-xl text-sm text-fg/75 italic">“{user.tagline}”</p> : null}
             </div>
           </div>
           <div className="flex min-w-0 flex-col items-end gap-4">
@@ -168,7 +168,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
                     >
                       {/* Days in the archive's gold, hours in the player's accent: the figure
                           inherits the accent from its cell, so the days set their own colour. */}
-                      <span style={{ color: "var(--color-gold-bright)" }}>{total.days}</span>{" "}
+                      <span style={{ color: "var(--color-text)" }}>{total.days}</span>{" "}
                       <span style={accentStyle}>({total.hours})</span>
                       {totals.playedRecorded < totals.characters ? <span className="text-muted">*</span> : null}
                     </span>
@@ -279,7 +279,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
       >
         {/* In the body, not beside the title, where a click would also toggle the section. */}
         <div className="mb-3 text-right text-xs">
-          <Link href={showAll ? `/players/${user.username}?all=0` : `/players/${user.username}?all=1`} className="link-gold">
+          <Link href={showAll ? `/players/${user.username}?all=0` : `/players/${user.username}?all=1`} className="link">
             {showAll ? "Show only leagues played" : "Show every league"}
           </Link>
         </div>
@@ -292,7 +292,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           browser set to underline every link would otherwise underline both
           lines. `PlayerTile` says why. */}
       <div className="panel relative p-4 hover:bg-surface-2/60">
-        <p className="text-sm text-parchment">Import an account from Path of Exile</p>
+        <p className="text-sm text-fg">Import an account from Path of Exile</p>
         <p className="mt-1 text-xs text-muted">
           Fill in gear, gems and the passive tree for every character at once, from an export of the game&rsquo;s
           own character list.

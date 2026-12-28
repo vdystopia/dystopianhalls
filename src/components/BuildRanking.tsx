@@ -26,7 +26,7 @@ export function BuildRanking({ byCharacters, byPlayed }: { byCharacters: ReactNo
             role="radio"
             aria-checked={mode === option.id}
             onClick={() => setMode(option.id)}
-            className={`tag cursor-pointer ${mode === option.id ? "border-gold/70 text-gold-bright" : "hover:text-parchment"}`}
+            className={`tag cursor-pointer ${mode === option.id ? "border-accent/70 text-fg" : "hover:text-fg"}`}
           >
             {option.label}
           </button>

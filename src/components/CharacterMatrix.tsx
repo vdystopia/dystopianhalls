@@ -24,7 +24,7 @@ export type MatrixRow = {
 const TIERS: Tier[] = [1, 2, 3];
 
 const TIER_TONE: Record<Tier, string> = {
-  1: "border-gold/60 text-gold-bright",
+  1: "border-accent/60 text-fg",
   2: "border-forest/60 text-forest",
   3: "border-line-strong text-muted",
 };
@@ -76,13 +76,13 @@ export function CharacterMatrix({ rows }: { rows: MatrixRow[] }) {
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line px-4 py-3 text-xs">
         {TIERS.map((tier) => (
           <label key={tier} className="flex cursor-pointer items-center gap-2 text-muted">
-            <input type="checkbox" checked={tiers.has(tier)} onChange={() => toggleTier(tier)} className="accent-[#c8aa6e]" />
+            <input type="checkbox" checked={tiers.has(tier)} onChange={() => toggleTier(tier)} className="accent-primary" />
             <span className={`tag ${TIER_TONE[tier]}`}>{TIER_LABELS[tier]}</span>
             <span className="tabular-nums">{counts.byTier[tier]}</span>
           </label>
         ))}
         <label className="flex cursor-pointer items-center gap-2 text-muted">
-          <input type="checkbox" checked={hideFailed} onChange={(event) => setHideFailed(event.target.checked)} className="accent-[#c8aa6e]" />
+          <input type="checkbox" checked={hideFailed} onChange={(event) => setHideFailed(event.target.checked)} className="accent-primary" />
           Hide failed <span className="tabular-nums">({counts.failed})</span>
         </label>
         {games.length > 1 ? (
@@ -100,7 +100,7 @@ export function CharacterMatrix({ rows }: { rows: MatrixRow[] }) {
         </span>
       </div>
 
-      <div className="hidden grid-cols-[6rem_minmax(10rem,1.4fr)_minmax(10rem,1.6fr)_minmax(8rem,1fr)_3.5rem_minmax(7rem,1fr)_5.5rem_minmax(9rem,1.2fr)] gap-x-4 border-b border-line px-4 py-2 text-[0.68rem] tracking-[0.16em] text-muted uppercase md:grid">
+      <div className="hidden grid-cols-[6rem_minmax(10rem,1.4fr)_minmax(10rem,1.6fr)_minmax(8rem,1fr)_3.5rem_minmax(7rem,1fr)_5.5rem_minmax(9rem,1.2fr)] gap-x-4 border-b border-line px-4 py-2 text-[13px] text-muted md:grid">
         <span>Tier</span>
         <span>Name</span>
         <span>League</span>
@@ -124,14 +124,14 @@ export function CharacterMatrix({ rows }: { rows: MatrixRow[] }) {
               <span className={`tag ${TIER_TONE[row.tier]}`}>Tier {row.tier}</span>
             </span>
             <span className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-parchment">{row.name}</span>
+              <span className="truncate text-fg">{row.name}</span>
               {row.failed ? <span className="tag border-life/50 text-life">failed</span> : null}
             </span>
             <span className="truncate text-aubergine md:col-auto">{row.leagueTitle}</span>
-            <span className="truncate text-parchment/80">{row.classLine}</span>
-            <span className="text-right text-parchment/80 tabular-nums">{row.level ?? "—"}</span>
+            <span className="truncate text-fg/80">{row.classLine}</span>
+            <span className="text-right text-fg/80 tabular-nums">{row.level ?? "—"}</span>
             <span className="truncate text-rarity-gem">{row.skill ?? <span className="text-muted">—</span>}</span>
-            <span className="text-right text-parchment/80 tabular-nums">{row.played ?? <span className="text-muted">—</span>}</span>
+            <span className="text-right text-fg/80 tabular-nums">{row.played ?? <span className="text-muted">—</span>}</span>
             <span className="truncate text-xs text-muted">{row.missing.length ? row.missing.join(", ") : ""}</span>
           </div>
         ))}

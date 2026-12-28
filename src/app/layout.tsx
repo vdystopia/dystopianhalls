@@ -7,26 +7,36 @@ import "./globals.css";
 // image builds (and rebuilds) on a home server with no outbound access, and
 // nothing is requested from a third party at runtime. Each family is split
 // into latin and latin-ext; the browser only pulls the ext file if a name on
-// the page needs a glyph the latin subset does not carry.
+// the page needs a glyph the latin subset does not carry. Chakra Petch is the
+// Dystopian brand face (SIL Open Font License, fonts/OFL-chakra-petch.txt);
+// Cinzel is kept only for text that imitates the game.
 const sans = localFont({
-  src: "./fonts/geist-latin.woff2",
-  variable: "--font-geist",
-  weight: "100 900",
+  src: [
+    { path: "./fonts/chakra-petch-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/chakra-petch-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/chakra-petch-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/chakra-petch-latin-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-chakra",
   display: "swap",
 });
 const sansExt = localFont({
-  src: "./fonts/geist-latin-ext.woff2",
-  variable: "--font-geist-ext",
-  weight: "100 900",
+  src: [
+    { path: "./fonts/chakra-petch-latin-ext-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/chakra-petch-latin-ext-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/chakra-petch-latin-ext-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/chakra-petch-latin-ext-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-chakra-ext",
   display: "swap",
 });
-const display = localFont({
+const game = localFont({
   src: "./fonts/cinzel-latin.woff2",
   variable: "--font-cinzel",
   weight: "400 700",
   display: "swap",
 });
-const displayExt = localFont({
+const gameExt = localFont({
   src: "./fonts/cinzel-latin-ext.woff2",
   variable: "--font-cinzel-ext",
   weight: "400 700",
@@ -40,24 +50,30 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${sans.variable} ${sansExt.variable} ${display.variable} ${displayExt.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      data-colorway="ultraviolet"
+      className={`${sans.variable} ${sansExt.variable} ${game.variable} ${gameExt.variable}`}
+    >
+      <body className="antialiased">
         <div className="flex min-h-screen flex-col">
-          <header className="sticky top-0 z-40 border-b border-line bg-abyss/85 backdrop-blur">
-            <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 py-3">
-              <Link href="/" className="group flex items-baseline gap-3">
-                <span className="display text-lg leading-none">Dystopian Halls</span>
-                <span className="hidden text-[0.68rem] tracking-[0.24em] text-muted uppercase sm:inline">
-                  Path of Exile archive
-                </span>
-              </Link>
+          <header className="sticky top-0 z-40 border-b border-line bg-surface">
+            <div className="flex min-h-12 items-center justify-between gap-6 py-1 pr-5 pl-4">
+              <div className="flex items-center gap-4">
+                <Link href="/" className="dys-brand">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 28px SVG */}
+                  <img src="/brand/halls.svg" alt="" />
+                  <span>
+                    <i>Dystopian </i>Halls
+                  </span>
+                </Link>
+                <span className="hidden text-[13px] text-muted lg:inline">Path of Exile archive</span>
+              </div>
               <nav className="flex items-center gap-5 text-sm">
-                <Link href="/players" className="link-gold">
+                <Link href="/players" className="link">
                   Players
                 </Link>
-                <Link href="/players/new" className="btn btn-gold px-3 py-1.5 text-xs">
+                <Link href="/players/new" className="btn btn-compact">
                   Create profile
                 </Link>
               </nav>

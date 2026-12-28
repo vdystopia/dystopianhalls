@@ -27,16 +27,16 @@ export default async function ImportPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        <Link href={`/players/${user.username}`} className="link-gold tracking-[0.18em] uppercase">
+        <Link href={`/players/${user.username}`} className="link">
           {user.username}
         </Link>
         <span className="text-muted">/</span>
-        <span className="tracking-[0.18em] text-muted uppercase">Import an account</span>
+        <span className=" text-muted">Import an account</span>
       </div>
 
       <header className="panel p-6">
         <h1 className="display text-2xl">Import from Path of Exile</h1>
-        <p className="mt-2 max-w-2xl text-sm text-parchment/80">
+        <p className="mt-2 max-w-2xl text-sm text-fg/80">
           Fill in gear, socketed gems and the passive tree for every character on an account at once, from the
           game&rsquo;s own character endpoints. The archive never reaches the game itself — a separate script
           reads the account and writes one JSON file, which is what this page takes.
@@ -57,7 +57,7 @@ export default async function ImportPage({ params }: Props) {
 
       <header className="panel p-6">
         <h2 className="display text-xl">Or start from the record</h2>
-        <p className="mt-2 max-w-2xl text-sm text-parchment/80">
+        <p className="mt-2 max-w-2xl text-sm text-fg/80">
           For a backlog, upload the spreadsheet first: /played, notes, the build and the league for every character,
           under the name the game knows it by. The exports above then find each character by name and fill in its
           gear, and the record&rsquo;s own answers are kept. Every character is tiered from what it holds — see the
@@ -68,7 +68,7 @@ export default async function ImportPage({ params }: Props) {
 
       <header className="panel p-6">
         <h2 className="display text-xl">Challenges, from the account page</h2>
-        <p className="mt-2 max-w-2xl text-sm text-parchment/80">
+        <p className="mt-2 max-w-2xl text-sm text-fg/80">
           pathofexile.com keeps every league&rsquo;s challenges under the account&rsquo;s Challenges tab, name by
           name and sub-item by sub-item. It is private to the signed-in account, so it is read in a browser into
           one JSON file per account, and that file is what this takes. Each league page then shows its challenges

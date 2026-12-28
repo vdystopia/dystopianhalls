@@ -203,7 +203,7 @@ export function CharacterAdmin({
                     name="leagueModifiers"
                     value={modifier.id}
                     defaultChecked={leagueModifiers.includes(modifier.id)}
-                    className="accent-[#c8aa6e]"
+                    className="accent-primary"
                   />
                   {modifier.label}
                 </label>
@@ -240,7 +240,7 @@ export function CharacterAdmin({
           </div>
           <div>
             <label className="label" htmlFor="edit-pob">
-              Re-import from Path of Building <span className="text-muted/60">(optional)</span>
+              Re-import from Path of Building <span className="text-muted">(optional)</span>
             </label>
             <textarea
               id="edit-pob"
@@ -254,7 +254,7 @@ export function CharacterAdmin({
             </p>
             {hasCode ? (
               <label className="mt-2 flex items-center gap-2 text-sm text-muted">
-                <input type="checkbox" name="removeCode" className="accent-[#c8aa6e]" disabled={!hasExport} />
+                <input type="checkbox" name="removeCode" className="accent-primary" disabled={!hasExport} />
                 {hasExport
                   ? "Remove the stored code and show the game's own export instead"
                   : "Remove the stored code (not possible: there is no export to fall back to)"}
@@ -262,11 +262,11 @@ export function CharacterAdmin({
             ) : null}
           </div>
           <label className="flex items-center gap-2 text-sm text-muted">
-            <input type="checkbox" name="favorite" defaultChecked={isFavorite} className="accent-[#c8aa6e]" />
+            <input type="checkbox" name="favorite" defaultChecked={isFavorite} className="accent-primary" />
             Pinned to the top of the league
           </label>
           <label className="flex items-center gap-2 text-sm text-muted">
-            <input type="checkbox" name="failed" defaultChecked={failed} className="accent-[#c8aa6e]" />
+            <input type="checkbox" name="failed" defaultChecked={failed} className="accent-primary" />
             Failed — never got where it was going. Stays in the archive; the character list can filter it out.
           </label>
           <FormError message={state.error} />

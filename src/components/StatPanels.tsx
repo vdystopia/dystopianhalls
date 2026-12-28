@@ -11,9 +11,9 @@ const TONE_CLASS: Record<StatTone, string> = {
   life: "text-life",
   mana: "text-mana",
   es: "text-es",
-  gold: "text-gold-bright",
+  gold: "text-fg",
   danger: "text-life",
-  plain: "text-parchment",
+  plain: "text-fg",
 };
 
 export function StatColumn({
@@ -35,7 +35,7 @@ export function StatColumn({
       </div>
       {resolved.map((panel) => (
         <div key={panel.title} className="border-b border-line/70 py-1 last:border-b-0">
-          <p className="px-4 pt-2 pb-1 text-[0.68rem] tracking-[0.18em] text-muted/70 uppercase">{panel.title}</p>
+          <p className="px-4 pt-2 pb-1 text-[13px] text-muted">{panel.title}</p>
           {panel.rows.map((row) => (
             <div key={row.key} className="stat-row">
               <span className="stat-label">{row.label}</span>
@@ -72,9 +72,9 @@ export function ResistanceBar({
       <div className="grid grid-cols-2 gap-px bg-line/60 sm:grid-cols-4">
         {rows.map((row) => (
           <div key={row.key} className="bg-surface px-4 py-3 text-center">
-            <p className="text-[0.62rem] tracking-[0.06em] text-muted uppercase">{row.label}</p>
+            <p className="text-[13px] text-muted">{row.label}</p>
             <p className={`font-display text-lg ${row.tone}`}>{Math.round(row.value!)}%</p>
-            {row.over ? <p className="text-[0.68rem] text-muted">+{Math.round(row.over)}% over cap</p> : null}
+            {row.over ? <p className="text-[13px] text-muted">+{Math.round(row.over)}% over cap</p> : null}
           </div>
         ))}
       </div>
@@ -105,7 +105,7 @@ export function AttributeStrip({
         {[...attributes, ...charges].map((row) => (
           <span key={row.key} className="flex items-baseline gap-2">
             <span className="text-muted">{row.label}</span>
-            <span className="font-display text-parchment tabular-nums">{row.text}</span>
+            <span className="font-display text-fg tabular-nums">{row.text}</span>
           </span>
         ))}
       </div>

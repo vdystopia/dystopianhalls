@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 export function SubmitButton({
   children,
   pendingLabel = "Working…",
-  className = "btn btn-gold",
+  className = "btn btn-primary",
   formAction,
   id,
 }: {

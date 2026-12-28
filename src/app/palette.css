@@ -1,0 +1,23 @@
+/*
+ * The Dystopian palette's `ultraviolet` colorway, copied from ~/dystopian-palette/dist/palette.css
+ * (generated there by build.py from tokens.json). Copied rather than linked so the image builds
+ * offline. To change a colour, change it there, rebuild, and copy this block again.
+ */
+[data-colorway="ultraviolet"] {
+  color-scheme: dark;
+  --color-bg: #1a0b33;
+  --color-surface: #251248;
+  --color-surface-2: #311a5c;
+  --color-border: #4b2a85;
+  --color-text: #f3ecff;
+  --color-text-muted: #b9a6dc;
+  --color-primary: #d2ff6e;
+  --color-on-primary: #1a0b33;
+  --color-secondary: #8a3ffc;
+  --color-on-secondary: #ffffff;
+  --color-accent: #b98cff;
+  --color-on-accent: #1a0b33;
+  --color-success: #a8f000;
+  --color-danger: #ff8fd4;
+  --color-info: #7af4ff;
+}

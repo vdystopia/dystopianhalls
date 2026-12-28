@@ -65,8 +65,8 @@ export function AddCharacterForm({
             key={value}
             type="button"
             onClick={() => setMode(value)}
-            className={`btn px-4 py-1.5 text-xs tracking-[0.18em] uppercase ${
-              mode === value ? "btn-gold" : ""
+            className={`btn px-4 py-1.5 text-xs ${
+              mode === value ? "btn-primary" : ""
             }`}
           >
             {value === "pob" ? "Import build" : "Enter by hand"}
@@ -166,7 +166,7 @@ export function AddCharacterForm({
         </div>
         <div>
           <label className="label" htmlFor="played">
-            Time played <span className="text-muted/60">(optional)</span>
+            Time played <span className="text-muted">(optional)</span>
           </label>
           <input id="played" name="played" className="input" />
           <p className="mt-1 text-xs text-muted">
@@ -178,7 +178,7 @@ export function AddCharacterForm({
             and for a character entered by hand it is the only source there is. */}
         <div>
           <label className="label" htmlFor="skillGem">
-            Skill gem <span className="text-muted/60">(optional)</span>
+            Skill gem <span className="text-muted">(optional)</span>
           </label>
           <SkillSelect id="skillGem" name="skillGem" placeholder="Start typing a skill…" />
           <p className="mt-1 text-xs text-muted">
@@ -195,7 +195,7 @@ export function AddCharacterForm({
                   type="checkbox"
                   name="leagueModifiers"
                   value={modifier.id}
-                  className="accent-[#c8aa6e]"
+                  className="accent-primary"
                 />
                 {modifier.label}
               </label>
@@ -212,7 +212,7 @@ export function AddCharacterForm({
             when it is left empty. */}
         <div className="sm:col-span-2">
           <label className="label" htmlFor="mainSkill">
-            Build <span className="text-muted/60">(optional)</span>
+            Build <span className="text-muted">(optional)</span>
           </label>
           <input id="mainSkill" name="mainSkill" className="input" />
           <p className="mt-1 text-xs text-muted">
@@ -221,7 +221,7 @@ export function AddCharacterForm({
         </div>
         <div className="sm:col-span-2">
           <label className="label" htmlFor="notes">
-            Memories <span className="text-muted/60">(optional)</span>
+            Memories <span className="text-muted">(optional)</span>
           </label>
           <textarea
             id="notes"
@@ -231,7 +231,7 @@ export function AddCharacterForm({
           />
         </div>
         <label className="flex items-center gap-2 text-sm text-muted sm:col-span-2">
-          <input type="checkbox" name="favorite" className="accent-[#c8aa6e]" />
+          <input type="checkbox" name="favorite" className="accent-primary" />
           Pin this character to the top of the league
         </label>
       </div>
@@ -239,9 +239,9 @@ export function AddCharacterForm({
       <FormError message={state.error} />
       {conflict ? (
         <div role="alert" className="panel space-y-3 border-life/40 p-4 text-sm">
-          <p className="text-parchment">
+          <p className="text-fg">
             A character named <span className="font-semibold">{conflict.name}</span> is already archived in{" "}
-            <Link href={conflict.href} className="link-gold">
+            <Link href={conflict.href} className="link">
               {conflict.leagueTitle}
             </Link>
             . A name belongs to one character per game.
@@ -265,7 +265,7 @@ export function AddCharacterForm({
           </div>
         </div>
       ) : null}
-      <button type="submit" className="btn btn-gold" disabled={pending}>
+      <button type="submit" className="btn btn-primary" disabled={pending}>
         {pending ? "Archiving…" : "Add to the archive"}
       </button>
     </form>

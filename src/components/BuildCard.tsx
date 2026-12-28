@@ -57,7 +57,7 @@ export function BuildCard({
         ].map((stat) => (
           <div key={stat.label}>
             <dt className="eyebrow">{stat.label}</dt>
-            <dd className="font-display text-base text-gold-bright tabular-nums">{stat.value}</dd>
+            <dd className="font-display text-base text-fg tabular-nums">{stat.value}</dd>
           </div>
         ))}
       </dl>

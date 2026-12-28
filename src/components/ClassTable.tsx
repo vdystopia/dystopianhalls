@@ -55,8 +55,8 @@ function SortButton({
       type="button"
       onClick={() => onSort(column)}
       aria-label={`Sort by ${label}${state}`}
-      className={`flex items-center gap-1 text-[0.68rem] tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${
-        active ? "text-gold" : "text-muted hover:text-parchment/80"
+      className={`flex items-center gap-1 text-[13px] whitespace-nowrap transition-colors ${
+        active ? "text-accent" : "text-muted hover:text-fg/80"
       } ${className}`}
     >
       {label}
@@ -136,7 +136,7 @@ export function ClassTable({ rows }: { rows: ClassRow[] }) {
           <summary className={`${COLUMNS} cursor-pointer list-none px-4 py-3 hover:bg-white/[0.02] [&::-webkit-details-marker]:hidden`}>
             <span className="flex min-w-0 items-center gap-2">
               <span className="text-[0.6rem] text-muted transition-transform group-open:rotate-90">▶</span>
-              <span className={`font-display truncate text-base tracking-wide ${row.nameStyle ? "gem-name" : "text-muted"}`} style={row.nameStyle}>
+              <span className={`font-display truncate text-base ${row.nameStyle ? "gem-name" : "text-muted"}`} style={row.nameStyle}>
                 {row.name}
               </span>
             </span>
@@ -144,7 +144,7 @@ export function ClassTable({ rows }: { rows: ClassRow[] }) {
           </summary>
           <div className="bg-black/20 pb-1">
             {sortClassRows(row.children, sort.column, sort.direction).map((child) => (
-              <div key={child.name} className={`${COLUMNS} px-4 py-2 text-parchment/85`}>
+              <div key={child.name} className={`${COLUMNS} px-4 py-2 text-fg/85`}>
                 <span className="flex min-w-0 items-center gap-2 pl-6">
                   {child.icon}
                   <span className={`truncate ${child.known ? "" : "text-muted"}`}>{child.name}</span>

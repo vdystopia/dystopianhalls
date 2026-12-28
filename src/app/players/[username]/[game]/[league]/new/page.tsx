@@ -21,7 +21,7 @@ export default async function NewCharacterPage({ params }: Props) {
       <div>
         <Link
           href={`/players/${user.username}/${league.game}/${league.slug}`}
-          className="link-gold text-xs tracking-[0.18em] uppercase"
+          className="link text-xs"
         >
           ← {leagueTitle(league)}
         </Link>

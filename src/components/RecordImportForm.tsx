@@ -27,11 +27,11 @@ export function RecordImportForm({ username }: { username: string }) {
         name="record"
         type="file"
         accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"
-        className="input file:mr-3 file:rounded-sm file:border-0 file:bg-surface-3 file:px-3 file:py-1 file:text-xs file:text-parchment"
+        className="input file:mr-3 file:rounded-sm file:border-0 file:bg-surface-3 file:px-3 file:py-1 file:text-xs file:text-fg"
       />
       <p className="text-xs text-muted">
         A CSV (or tab-separated) file with a header row. Columns, any order, any of these spellings:{" "}
-        <span className="text-parchment/80">name</span> (required), game (poe1 or poe2, default poe1), league (as
+        <span className="text-fg/80">name</span> (required), game (poe1 or poe2, default poe1), league (as
         the archive writes it &mdash; &ldquo;Ultimatum&rdquo;, &ldquo;Runes of Aldur (Return of the Ancients)&rdquo;
         &mdash; or a slug, or a patch like 3.25 when there is no patch column; default &ldquo;unspecified&rdquo;),
         patch, level, class, ascendancy, build (in your own words, shown above Memories), main skill or skill gem
@@ -42,7 +42,7 @@ export function RecordImportForm({ username }: { username: string }) {
         …&rdquo; marks the character failed.
       </p>
       <div className="flex flex-wrap items-center gap-3 pt-1">
-        <SubmitButton pendingLabel="Applying…" className="btn btn-gold">
+        <SubmitButton pendingLabel="Applying…" className="btn btn-primary">
           Apply the record
         </SubmitButton>
         {result ? (
@@ -57,7 +57,7 @@ export function RecordImportForm({ username }: { username: string }) {
         <ul className="space-y-0.5 text-xs text-muted">
           {result.skipped.map((entry) => (
             <li key={`${entry.name}:${entry.reason}`}>
-              <span className="text-parchment/80">{entry.name}</span>: {entry.reason}
+              <span className="text-fg/80">{entry.name}</span>: {entry.reason}
             </li>
           ))}
         </ul>

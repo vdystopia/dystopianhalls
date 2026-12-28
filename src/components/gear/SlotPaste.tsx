@@ -51,8 +51,8 @@ export function SlotPaste({ edit, occupied }: { edit: SlotEdit; occupied: boolea
         aria-label={edit.pasted ? `Edit the item pasted into ${edit.slot}` : `Paste an item into ${edit.slot}`}
         className={`absolute right-0.5 bottom-0.5 z-10 flex size-4 items-center justify-center rounded-sm border text-[10px] leading-none transition-opacity ${
           edit.pasted
-            ? "border-gold/70 bg-surface-3 text-gold opacity-80 hover:opacity-100"
-            : "border-line bg-surface-2 text-muted opacity-40 group-hover:opacity-90 hover:text-gold-bright"
+            ? "border-accent/70 bg-surface-3 text-accent opacity-80 hover:opacity-100"
+            : "border-line bg-surface-2 text-muted opacity-40 group-hover:opacity-90 hover:text-fg"
         }`}
       >
         {edit.pasted ? "✎" : "+"}

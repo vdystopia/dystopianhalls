@@ -8,7 +8,7 @@ export function CopyButton({ value, label = "Copy build code" }: { value: string
   return (
     <button
       type="button"
-      className="btn px-3 py-1.5 text-xs"
+      className="btn btn-compact text-xs"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);

@@ -46,13 +46,13 @@ export function SkillGroups({ groups, game }: { groups: SkillGroup[]; game: Game
             <div className="mb-2 flex items-center justify-between gap-3">
               <span className="flex items-center gap-2">
                 {title ? (
-                  <span className={`font-display text-sm ${group.isMain ? "text-gold-bright" : "text-parchment"}`}>
+                  <span className={`font-display text-sm ${group.isMain ? "text-fg" : "text-fg"}`}>
                     {title}
                   </span>
                 ) : null}
-                {group.isMain ? <span className="tag border-gold/50 text-gold">main</span> : null}
+                {group.isMain ? <span className="tag border-accent/50 text-accent">main</span> : null}
               </span>
-              <span className="text-right text-[0.68rem] text-muted uppercase">
+              <span className="text-right text-[13px] text-muted">
                 {[
                   group.slot,
                   // Path of Exile 2: which weapon set the skill is used with, when

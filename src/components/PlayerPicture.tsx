@@ -26,7 +26,7 @@ export function PlayerPicture({
         // eslint-disable-next-line @next/next/no-img-element -- a player's own upload, already a small square
         <img src={src} alt="" className="size-full object-cover" />
       ) : (
-        <span className="display flex size-full items-center justify-center text-[2.5em] text-gold/60">
+        <span className="display flex size-full items-center justify-center text-[2.5em] text-accent">
           {username.slice(0, 1).toUpperCase()}
         </span>
       )}

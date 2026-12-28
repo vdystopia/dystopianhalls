@@ -5,8 +5,8 @@ import { classNameStyle } from "@/lib/games/class-colors";
 import type { GameId } from "@/lib/games/types";
 import type { Rollup } from "@/lib/metrics";
 
-/** The page's gold, for a row the class map does not colour. */
-const GOLD_BAR = "linear-gradient(100deg, #e8d9a8, #c8aa6e)";
+/** The page's accent, for a row the class map does not colour. */
+const PLAIN_BAR = "var(--color-accent)";
 
 /**
  * The class table's rows, resolved on the server — each class's gem colours
@@ -39,7 +39,7 @@ export function ClassRollup({ game, classes }: { game: GameId; classes: Rollup[]
     .filter((row) => row.known)
     .map((row) => {
       const style = classNameStyle(game, row.name);
-      const bar = (style as Record<string, string> | undefined)?.["--gem-fill"] ?? GOLD_BAR;
+      const bar = (style as Record<string, string> | undefined)?.["--gem-fill"] ?? PLAIN_BAR;
       const parent = toRow(row, bar, style);
       // A child named after its class holds the characters that never
       // ascended; it is drawn as the class, the way a character with no

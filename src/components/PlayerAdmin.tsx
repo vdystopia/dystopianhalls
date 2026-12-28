@@ -57,13 +57,13 @@ export function PlayerAdmin({
         </div>
         <div>
           <label className="label" htmlFor="tagline">
-            Tagline <span className="text-muted/60">(optional)</span>
+            Tagline <span className="text-muted">(optional)</span>
           </label>
           <input id="tagline" name="tagline" className="input" defaultValue={tagline ?? ""} autoComplete="off" />
         </div>
         <div>
           <label className="label" htmlFor="poeAccount">
-            Path of Exile account <span className="text-muted/60">(optional)</span>
+            Path of Exile account <span className="text-muted">(optional)</span>
           </label>
           <input
             id="poeAccount"
@@ -80,7 +80,7 @@ export function PlayerAdmin({
         </div>
         <div>
           <label className="label" htmlFor="avatar">
-            Picture <span className="text-muted/60">(optional)</span>
+            Picture <span className="text-muted">(optional)</span>
           </label>
           <AvatarInput current={avatar} />
           {avatar ? (

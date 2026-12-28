@@ -41,7 +41,7 @@ export function CharacterBanner({
   return (
     <Link
       href={href}
-      className="panel group flex flex-wrap items-center gap-x-5 gap-y-3 p-3 transition-colors hover:border-gold/60"
+      className="panel group flex flex-wrap items-center gap-x-5 gap-y-3 p-3 transition-colors hover:border-accent/60"
       style={accent ? { borderColor: accent } : undefined}
     >
       <AscendancyPortrait game={game} ascendancy={character.ascendancy} characterClass={character.className} height={HEIGHT} variant="avatar" framed />
@@ -50,9 +50,9 @@ export function CharacterBanner({
           <h3 className={`display truncate text-2xl ${nameStyle ? "gem-name" : ""}`} style={nameStyle}>
             {character.name}
           </h3>
-          {character.isFavorite ? <span className="text-gold">★</span> : null}
+          {character.isFavorite ? <span className="text-accent">★</span> : null}
         </div>
-        <p className="mt-0.5 text-parchment/80">
+        <p className="mt-0.5 text-fg/80">
           {`Level ${character.level ?? "Unknown"} · `}
           {classLine(character.className, character.ascendancy)}
         </p>
